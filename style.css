@@ -1065,3 +1065,40 @@ footer > a:last-child {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ZAYVO Circular Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    border: 1px solid #ff7048;
+    border-radius: 50%;
+    overflow: hidden;
+    padding: 5px;
+    background: #000;
+    flex-shrink: 0;
+}
+
+.logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+@media (max-width: 760px) {
+    .logo {
+        width: 52px;
+        height: 52px;
+    }
+}
+
+
+/* Navbar should scroll with the page */
+.navbar {
+    position: static !important;
+    top: auto !important;
+}
