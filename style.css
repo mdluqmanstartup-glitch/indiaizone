@@ -1318,3 +1318,65 @@ footer > a:last-child {
         max-width: 220px;
     }
 }
+
+
+
+
+/* =================================
+   ZAYVO MOBILE NAVBAR FIX
+================================= */
+
+@media (max-width: 760px) {
+
+    /* Keep navbar above the hero section */
+    .navbar {
+        position: relative !important;
+        top: auto !important;
+        z-index: 1000;
+    }
+
+    /* Correct dropdown positioning */
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1001;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+
+        width: 100%;
+        padding: 22px 6% 26px;
+
+        background: #151513;
+        border-top: 1px solid #34332f;
+        border-bottom: 1px solid #34332f;
+
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Show complete menu */
+    .nav-links.open {
+        display: flex;
+    }
+
+    /* Our Projects, Pricing and Payment */
+    .nav-links > a:not(.nav-button),
+    .payment-nav-button {
+        display: block;
+        width: 100%;
+        padding: 8px 0;
+        text-align: left;
+    }
+
+    /* Start a project button */
+    .nav-links .nav-button {
+        display: block;
+        width: 100%;
+        text-align: center;
+    }
+
+}
