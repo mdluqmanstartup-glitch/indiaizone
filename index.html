@@ -13,26 +13,31 @@
 
 <body>
 
-   <!-- NAVBAR -->
-<header class="navbar">
-    <a href="#home" class="logo">
-        <img src="zayvo-logo.png" alt="ZAYVO Technologies Logo">
-    </a>
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="#home" class="logo">
+            <img src="zayvo-logo.png" alt="ZAYVO Technologies Logo">
+        </a>
 
-    <nav class="nav-links" id="navLinks">
-        <a href="#projects">Our Projects</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#contact" class="nav-button">Start a project ↗</a>
-    </nav>
+        <nav class="nav-links" id="navLinks">
+            <a href="#projects">Our Projects</a>
 
-    <button class="menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
-</header>
+            <button type="button" class="payment-nav-button" id="openPayment">
+                Payment ↗
+            </button>
+
+            <a href="#pricing">Pricing</a>
+            <a href="#contact" class="nav-button">Start a project ↗</a>
+        </nav>
+
+        <button class="menu-button" id="menuButton" aria-label="Toggle menu">☰</button>
+    </header>
 
     <!-- PAGE 1: HERO -->
     <main>
         <section class="hero section" id="home">
 
-            
+
 
             <div class="hero-content">
                 <div class="hero-left">
@@ -266,6 +271,63 @@
         <a href="https://wa.me/917542968959" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
     </footer>
 
+
+    <!-- ZAYVO PAYMENT MODAL -->
+    <div class="payment-modal" id="paymentModal" aria-hidden="true">
+
+        <div class="payment-overlay" id="paymentOverlay"></div>
+
+        <div class="payment-dialog" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+
+            <button type="button" class="payment-close" id="closePayment" aria-label="Close payment popup">
+                &times;
+            </button>
+
+            <span class="payment-eyebrow">SECURE UPI PAYMENT</span>
+
+            <h2 id="paymentTitle">Pay <span>ZAYVO.</span></h2>
+
+            <p class="payment-description">
+                Choose your preferred bank and scan the QR code to pay.
+            </p>
+
+            <div class="payment-options">
+
+                <!-- SBI PAYMENT -->
+                <div class="payment-card">
+                    <span class="payment-bank">01 / STATE BANK OF INDIA</span>
+
+                    <h3>SBI UPI</h3>
+
+                    <div class="payment-qr">
+                        <img src="zayvo-payment-sbi.png" alt="ZAYVO SBI payment QR code">
+                    </div>
+
+                    <p>Scan & pay using any UPI app</p>
+                </div>
+
+                <!-- IPPB PAYMENT -->
+                <div class="payment-card">
+                    <span class="payment-bank">02 / INDIA POST PAYMENTS BANK</span>
+
+                    <h3>IPPB UPI</h3>
+
+                    <div class="payment-qr">
+                        <img src="zayvo-payment-IPPB (2).png" alt="ZAYVO India Post Payments Bank QR code">
+                    </div>
+
+                    <p>Scan & pay using any UPI app</p>
+                </div>
+
+            </div>
+
+            <p class="payment-footer">
+                Please verify the recipient name and amount in your UPI app
+                before confirming payment.
+            </p>
+
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 

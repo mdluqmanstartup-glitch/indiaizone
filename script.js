@@ -35,3 +35,56 @@ document.querySelectorAll(".request-plan").forEach((button) => {
         window.open(whatsappURL, "_blank", "noopener,noreferrer");
     });
 });
+
+
+// ======================================
+// ZAYVO PAYMENT MODAL
+// ======================================
+
+const openPaymentButton = document.getElementById("openPayment");
+const paymentModal = document.getElementById("paymentModal");
+const closePaymentButton = document.getElementById("closePayment");
+const paymentOverlay = document.getElementById("paymentOverlay");
+
+// Open payment popup
+openPaymentButton.addEventListener("click", () => {
+    paymentModal.classList.add("open");
+    paymentModal.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    // Close mobile navigation after selecting Payment
+    if (navLinks) {
+        navLinks.classList.remove("open");
+    }
+
+    if (menuButton) {
+        menuButton.textContent = "☰";
+        menuButton.setAttribute("aria-expanded", "false");
+    }
+
+    closePaymentButton.focus();
+});
+
+// Close payment popup
+function closePaymentModal() {
+    paymentModal.classList.remove("open");
+    paymentModal.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+
+    openPaymentButton.focus();
+}
+
+// Close button
+closePaymentButton.addEventListener("click", closePaymentModal);
+
+// Close when clicking outside the payment box
+paymentOverlay.addEventListener("click", closePaymentModal);
+
+// Close with Escape key
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && paymentModal.classList.contains("open")) {
+        closePaymentModal();
+    }
+});
