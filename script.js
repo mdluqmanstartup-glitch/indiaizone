@@ -1,40 +1,39 @@
 
+// ======================================
+// ZAYVO TECHNOLOGIES - MAIN JAVASCRIPT
+// ======================================
+
+
+// MOBILE NAVIGATION
 const menuButton = document.getElementById("menuButton");
 const navLinks = document.getElementById("navLinks");
 
-// Mobile navigation
-menuButton.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-    menuButton.textContent = isOpen ? "✕" : "☰";
-    menuButton.setAttribute("aria-expanded", String(isOpen));
-});
+if (menuButton && navLinks) {
 
-// Close menu after selecting a section
-navLinks.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuButton.textContent = "☰";
-        menuButton.setAttribute("aria-expanded", "false");
+    // Toggle mobile menu
+    menuButton.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+
+        menuButton.textContent = isOpen ? "✕" : "☰";
+        menuButton.setAttribute("aria-expanded", String(isOpen));
     });
-});
 
-// Send selected pricing plan to WhatsApp
+    // Close menu after selecting a navigation link
+    navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("open");
+            menuButton.textContent = "☰";
+            menuButton.setAttribute("aria-expanded", "false");
+        });
+    });
+}
+
+
+// ======================================
+// WHATSAPP CONFIGURATION
+// ======================================
+
 const whatsappNumber = "917542968959";
-
-document.querySelectorAll(".request-plan").forEach((button) => {
-    button.addEventListener("click", (event) => {
-        event.preventDefault();
-
-        const plan = button.dataset.plan;
-        const message =
-            `Hello Indiaizone! I am interested in the ${plan}. Please share the details.`;
-
-        const whatsappURL =
-            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
-
-        window.open(whatsappURL, "_blank", "noopener,noreferrer");
-    });
-});
 
 
 // ======================================
@@ -46,45 +45,72 @@ const paymentModal = document.getElementById("paymentModal");
 const closePaymentButton = document.getElementById("closePayment");
 const paymentOverlay = document.getElementById("paymentOverlay");
 
+
 // Open payment popup
-openPaymentButton.addEventListener("click", () => {
-    paymentModal.classList.add("open");
-    paymentModal.setAttribute("aria-hidden", "false");
+if (
+    openPaymentButton &&
+    paymentModal &&
+    closePaymentButton &&
+    paymentOverlay
+) {
 
-    document.body.style.overflow = "hidden";
+    openPaymentButton.addEventListener("click", () => {
 
-    // Close mobile navigation after selecting Payment
-    if (navLinks) {
-        navLinks.classList.remove("open");
+        paymentModal.classList.add("open");
+        paymentModal.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        // Close mobile navigation
+        if (navLinks) {
+            navLinks.classList.remove("open");
+        }
+
+        if (menuButton) {
+            menuButton.textContent = "☰";
+            menuButton.setAttribute("aria-expanded", "false");
+        }
+
+        closePaymentButton.focus();
+    });
+
+
+    // Close payment popup
+    function closePaymentModal() {
+
+        paymentModal.classList.remove("open");
+        paymentModal.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+        openPaymentButton.focus();
     }
 
-    if (menuButton) {
-        menuButton.textContent = "☰";
-        menuButton.setAttribute("aria-expanded", "false");
-    }
 
-    closePaymentButton.focus();
-});
+    // Close button
+    closePaymentButton.addEventListener(
+        "click",
+        closePaymentModal
+    );
 
-// Close payment popup
-function closePaymentModal() {
-    paymentModal.classList.remove("open");
-    paymentModal.setAttribute("aria-hidden", "true");
 
-    document.body.style.overflow = "";
+    // Close when clicking outside the dialog
+    paymentOverlay.addEventListener(
+        "click",
+        closePaymentModal
+    );
 
-    openPaymentButton.focus();
+
+    // Close using Escape key
+    document.addEventListener("keydown", (event) => {
+
+        if (
+            event.key === "Escape" &&
+            paymentModal.classList.contains("open")
+        ) {
+            closePaymentModal();
+        }
+
+    });
+
 }
-
-// Close button
-closePaymentButton.addEventListener("click", closePaymentModal);
-
-// Close when clicking outside the payment box
-paymentOverlay.addEventListener("click", closePaymentModal);
-
-// Close with Escape key
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && paymentModal.classList.contains("open")) {
-        closePaymentModal();
-    }
-});
