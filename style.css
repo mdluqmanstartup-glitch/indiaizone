@@ -2160,3 +2160,44 @@ footer>a:last-child {
         padding: 25px;
     }
 }
+
+
+
+
+
+
+
+.services-grid .service-card:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 10px);
+    justify-self: center;
+}
+
+@media (max-width: 700px) {
+    .services-grid .service-card:last-child {
+        width: 100%;
+    }
+}
+
+
+
+
+
+
+
+
+
+.service-quote-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.service-quote-link:hover {
+    color: #999999;
+    transform: translateX(5px);
+}
